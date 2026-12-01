@@ -28,6 +28,9 @@ F_HUGE, F_BIG, F_MED, F_SM, F_XS = F(118), F(78), F(50, "Bold"), F(40, "SemiBold
 
 # Scene cuts aligned to pauses in the voiceover (audio/voice_take1.mp3)
 AUDIO = Path(__file__).parent / "audio" / "voice_take1.mp3"
+HANDLE = "@posturlab"
+F_HANDLE = F(34, "SemiBold")
+
 SCENES = [(0.0, 5.0, "hook"), (5.0, 12.3, "chin"), (12.3, 19.4, "tilt"),
           (19.4, 25.75, "roll"), (25.75, 32.5, "outro")]
 DURATION = SCENES[-1][1]
@@ -232,6 +235,11 @@ def frame(t):
     d = ImageDraw.Draw(ov)
     d.rectangle([60, 70, W - 60, 80], fill=(30, 41, 59, 255))
     d.rectangle([60, 70, 60 + (W - 120) * t / DURATION, 80], fill=TEAL + (255,))
+
+    # channel handle, top right (below the platform's top-bar icons)
+    hw = d.textlength(HANDLE, font=F_HANDLE)
+    d.text((W - 60 - hw, 100), HANDLE, font=F_HANDLE, fill=(255, 255, 255, 200),
+           stroke_width=3, stroke_fill=(0, 0, 0, 140))
 
     if kind == "hook":
         a1, a2 = ease(lt / 0.4), ease((lt - 0.8) / 0.4)
