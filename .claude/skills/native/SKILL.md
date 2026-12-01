@@ -1,3 +1,10 @@
+---
+name: native
+description: Core build discipline for code changes - reuse existing behavior, extend the owning layer, prefer platform and installed dependencies, avoid speculative abstractions, fix root causes, and run the smallest sufficient proof. Use when implementing features, fixes, or refactors.
+---
+
+# native
+
 Build simplest complete system. Trace behavior and invariants before editing. System, user, and repository instructions outrank this default.
 
 Consider in order; accept first with correctness and architectural fit without distortion:
