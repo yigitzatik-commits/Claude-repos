@@ -8,9 +8,9 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-W, H, FPS = 1080, 1920, 30
+W, H, FPS = 1080, 1920, 24
 SS = 2
 OUT = Path(__file__).parent / "out" / "boyun_manken.mp4"
 
@@ -26,8 +26,10 @@ FD = "/usr/share/fonts/opentype/inter/"
 F = lambda s, w="ExtraBold": ImageFont.truetype(f"{FD}Inter-{w}.otf", s)
 F_HUGE, F_BIG, F_MED, F_SM, F_XS = F(118), F(78), F(50, "Bold"), F(40, "SemiBold"), F(36, "Medium")
 
-SCENES = [(0.0, 3.5, "hook"), (3.5, 10.5, "chin"), (10.5, 17.5, "tilt"),
-          (17.5, 24.5, "roll"), (24.5, 29.0, "outro")]
+# Scene cuts aligned to pauses in the voiceover (audio/voice_take1.mp3)
+AUDIO = Path(__file__).parent / "audio" / "voice_take1.mp3"
+SCENES = [(0.0, 5.0, "hook"), (5.0, 12.3, "chin"), (12.3, 19.4, "tilt"),
+          (19.4, 25.75, "roll"), (25.75, 32.5, "outro")]
 DURATION = SCENES[-1][1]
 
 
@@ -73,12 +75,12 @@ BG = build_bg()
 
 
 # ---------- character masks ----------
-def capsule(d, a, b, w):
+def capsule(d, a, b, w, fill=255):
     s = SS
-    d.line([a[0] * s, a[1] * s, b[0] * s, b[1] * s], fill=255, width=int(w * s))
+    d.line([a[0] * s, a[1] * s, b[0] * s, b[1] * s], fill=fill, width=int(w * s))
     for p in (a, b):
         r = w / 2
-        d.ellipse([(p[0] - r) * s, (p[1] - r) * s, (p[0] + r) * s, (p[1] + r) * s], fill=255)
+        d.ellipse([(p[0] - r) * s, (p[1] - r) * s, (p[0] + r) * s, (p[1] + r) * s], fill=fill)
 
 
 def disc(d, c, r):
@@ -108,14 +110,13 @@ def front_pose(tilt=0.0, sdy=0.0, cx=W / 2):
     # torso + trapezius
     poly(b, [(cx - 70, y0 - 60), (cx + 70, y0 - 60), (cx + 235, sh + 20), (cx + 255, sh + 120),
              (cx + 205, H + 50), (cx - 205, H + 50), (cx - 255, sh + 120), (cx - 235, sh + 20)])
-    arms = Image.new("L", body.size)
-    a = ImageDraw.Draw(arms)
     for s in (-1, 1):
         disc(b, (cx + s * 225, sh + 85), 85)
-        capsule(a, (cx + s * 262, sh + 150), (cx + s * 330, sh + 520), 108)
-        capsule(a, (cx + s * 330, sh + 520), (cx + s * 310, sh + 850), 98)
-    body = ImageChops.lighter(ImageChops.subtract(body, arms.filter(ImageFilter.MaxFilter(13))), arms)
-    b = ImageDraw.Draw(body)
+    # arms: carve a thin gap (wider black capsule), then draw the arm
+    for col, extra in ((0, 12), (255, 0)):
+        for s in (-1, 1):
+            capsule(b, (cx + s * 262, sh + 150), (cx + s * 330, sh + 520), 108 + extra, col)
+            capsule(b, (cx + s * 330, sh + 520), (cx + s * 310, sh + 850), 98 + extra, col)
     capsule(b, neck, (neck[0] + nd[0] * 110, neck[1] + nd[1] * 110), 125)
     b.ellipse([(hc[0] - 150) * SS, (hc[1] - 160) * SS, (hc[0] + 150) * SS, (hc[1] + 160) * SS], fill=255)
     px, py = math.cos(ang), math.sin(ang)
@@ -268,8 +269,10 @@ def frame(t):
 def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p",
-           "-crf", "20", "-movflags", "+faststart", str(OUT)]
+           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
+    if AUDIO.exists():
+        cmd += ["-i", str(AUDIO), "-af", "apad", "-c:a", "aac", "-b:a", "160k", "-shortest"]
+    cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-movflags", "+faststart", str(OUT)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for i in range(int(DURATION * FPS)):
         p.stdin.write(frame(i / FPS).tobytes())
