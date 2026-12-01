@@ -238,7 +238,7 @@ def frame(t):
 
     # channel handle, top right (below the platform's top-bar icons)
     hw = d.textlength(HANDLE, font=F_HANDLE)
-    d.text((W - 60 - hw, 100), HANDLE, font=F_HANDLE, fill=(255, 255, 255, 200),
+    d.text((W - 60 - hw, 140), HANDLE, font=F_HANDLE, fill=(255, 255, 255, 200),
            stroke_width=3, stroke_fill=(0, 0, 0, 140))
 
     if kind == "hook":
