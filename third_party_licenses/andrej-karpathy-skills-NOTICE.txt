@@ -1,0 +1,2 @@
+karpathy-guidelines skill from https://github.com/multica-ai/andrej-karpathy-skills
+Licensed MIT (as stated in that repository README and .claude-plugin/plugin.json; no LICENSE file is shipped there).
