@@ -1,10 +1,12 @@
 """Telifsiz, sakin arka plan müziği üretir ve videonun sesine karıştırır.
 
-Çalıştırma: python3 shorts/make_music.py
+Çalıştırma: python3 shorts/make_music.py [video.mp4 [cikti.mp4]]
   -> shorts/audio/bg_music.wav
   -> shorts/out/boyun_manken_muzikli.mp4  (görüntü yeniden render edilmez)
+Örnek: python3 shorts/make_music.py shorts/out/bel_manken.mp4 shorts/out/bel_manken_muzikli.mp4
 """
 import subprocess
+import sys
 import wave
 from pathlib import Path
 
@@ -14,8 +16,8 @@ SR = 44100
 DUR = 33.0
 ROOT = Path(__file__).parent
 MUSIC = ROOT / "audio" / "bg_music.wav"
-VIDEO = ROOT / "out" / "boyun_manken.mp4"
-OUT = ROOT / "out" / "boyun_manken_muzikli.mp4"
+VIDEO = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "out" / "boyun_manken.mp4"
+OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "out" / "boyun_manken_muzikli.mp4"
 
 # Am7 - Fmaj7 - Cmaj7 - G6, each chord 4 s
 CHORDS = [[57, 60, 64, 67], [53, 57, 60, 64], [48, 55, 59, 64], [55, 59, 62, 64]]
