@@ -34,7 +34,7 @@ Buffer videoyu şu adresten çeker:
 |---|---|---|
 | 1 | Boyun (çene içe çekme, yan germe, omuz çevirme) | yayınlandı |
 | 2 | Bel (pelvis eğme, gövde çevirme, ayakta geriye esneme) | yayınlandı |
-| 3 | Kambur duruş / üst sırt (kürek kemiği sıkıştırma, göğüs açma, duvar meleği) | bekliyor |
+| 3 | Kambur duruş / üst sırt (kürek kemiği sıkıştırma, göğüs açma, duvar meleği) | planlandı 2026-12-06 18:00 |
 | 4 | Bilek ve el (bilek fleksör/ekstansör germe, parmak açma, yumruk aç-kapa) | bekliyor |
 | 5 | Kalça önü (oturarak kalça fleksörü germe, ayakta lunge germe, köprü) | bekliyor |
 | 6 | Sırt üstü hareketliliği (oturarak yan eğilme, kollar yukarı uzanma, kedi-deve) | bekliyor |
