@@ -1,5 +1,7 @@
 # @posturlab yayın planı
 
+Adım adım üretim akışı için `posturlab-video` skill'ine bak (`.claude/skills/posturlab-video/SKILL.md`).
+
 ## Takvim
 - Yayın: **Salı, Perşembe, Pazar 18:00** (Europe/Istanbul)
 - Hazırlık: yayından bir gün önce (Pazartesi, Çarşamba, Cumartesi) öğlen
