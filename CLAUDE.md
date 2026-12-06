@@ -8,7 +8,7 @@ sade anlat. Dışarıya bir şey yayınlamadan önce her zaman onay iste.
 - `shorts/`: video üreticiler (`mannequin_short.py` boyun, `bel_short.py`, `kambur_short.py`), `make_music.py`,
   `audio/`, `out/` (bitmiş videolar), **`PLAN.md`** (takvim, kanal ID'leri, konu sırası).
 - `.claude/skills/`: yüklenen 30 skill. `posturlab-video` = haftalık video akışı, burada tarif edilmiştir.
-- `skills-library/`: yüklenmeyen 47 skill (yedek). Gerekirse adıyla iste ya da `.claude/skills/`'e taşı.
+- `skills-library/`: yüklenmeyen 46 skill (yedek). Gerekirse adıyla iste ya da `.claude/skills/`'e taşı.
 - `third_party_licenses/`: kopyalanan skill'lerin lisansları (Apache-2.0 / MIT).
 - `.claude/settings.json`: yalnızca ElevenLabs ses indirmesine (curl) izin verir.
 
